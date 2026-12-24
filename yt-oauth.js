@@ -40,6 +40,9 @@ const authUrl =
     scope: SCOPE,
     access_type: 'offline',
     prompt: 'consent',
+    // OAUTH_LOGIN_HINT=you@example.com forces Google to ask for that account
+    // instead of silently approving with the browser's default sign-in.
+    ...(process.env.OAUTH_LOGIN_HINT ? { login_hint: process.env.OAUTH_LOGIN_HINT } : {}),
   }).toString();
 
 console.log('Open this URL and approve access:\n\n' + authUrl + '\n');
